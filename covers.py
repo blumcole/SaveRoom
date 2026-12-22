@@ -1,10 +1,13 @@
 """Downloads covers and keeps track of where they are stored."""
 
+import os
 from pathlib import Path
 
 import requests
 
-COVER_FOLDER = Path.home() / ".cache/saveroom/covers"
+CACHE_HOME = os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache"
+CACHE_FOLDER = Path(CACHE_HOME) / "saveroom"
+COVER_FOLDER = CACHE_FOLDER / "covers"
 
 
 def cover_path(game):

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bef264"/>
+      <stop offset="1" stop-color="#65a30d"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#background)"/>
+  <!-- The room: a doorway -->
+  <path d="M64 212 V112 a64 64 0 0 1 128 0 V212 Z" fill="#ffffff"/>
+  <!-- A controller in the doorway -->
+  <path d="M100 118 h56 a26 26 0 0 1 25 20 l5 26 a16 16 0 0 1 -28 13 l-9 -11 h-42 l-9 11 a16 16 0 0 1 -28 -13 l5 -26 a26 26 0 0 1 25 -20 Z" fill="#1a2e05"/>
+  <path d="M98 128 h8 v9 h9 v8 h-9 v9 h-8 v-9 h-9 v-8 h9 Z" fill="#ffffff"/>
+  <circle cx="150" cy="148" r="6" fill="#ffffff"/>
+  <circle cx="163" cy="134" r="6" fill="#ffffff"/>
+</svg>

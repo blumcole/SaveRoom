@@ -1,9 +1,12 @@
 """Stores games and locations in an SQLite database and finds them again."""
 
+import os
 import sqlite3
 from pathlib import Path
 
-DATA_FOLDER = Path.home() / ".local/share/saveroom"
+# Follow the XDG standard, so the user can choose another location for all app data.
+DATA_HOME = os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share"
+DATA_FOLDER = Path(DATA_HOME) / "saveroom"
 DATABASE = DATA_FOLDER / "games.db"
 
 # UNIQUE: the same game from the same store can only be stored once.

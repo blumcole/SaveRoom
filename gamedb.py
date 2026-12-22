@@ -9,10 +9,11 @@ import hashlib
 import json
 from pathlib import Path
 
+import covers
 import details
 
 BASE_URL = "https://app.lizardbyte.dev/GameDB/"
-CACHE = Path.home() / ".cache/saveroom/gamedb"
+CACHE = covers.CACHE_FOLDER / "gamedb"
 MAX_SCREENSHOTS = 8
 
 

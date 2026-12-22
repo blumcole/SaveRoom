@@ -34,7 +34,7 @@ Type=Application
 Name=SaveRoom
 Comment=All your games in one place
 Exec="$APP_DIR/.venv/bin/python" "$APP_DIR/app.py"
-Icon=applications-games
+Icon=$APP_DIR/packaging/saveroom.svg
 Categories=Game;
 EOF
 

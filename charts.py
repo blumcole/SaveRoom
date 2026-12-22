@@ -8,12 +8,16 @@ from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QSizePolicy, QToolTip, QWidget
 
+import theme
+
 # These colors are easy to tell apart when next to each other, also for color-blind
 # people. Do not change their order.
 COLORS_LIGHT = ["#257de0", "#f47230", "#00b894", "#f2a600",
-                 "#ee7fac", "#008a17", "#6a4ce2"]
+                "#ee7fac", "#008a17", "#6a4ce2"]
 COLORS_DARK = ["#338ced", "#e76624", "#00a888", "#d28e05",
-                  "#e24d8b", "#0aac23", "#9887ef"]
+               "#e24d8b", "#0aac23", "#9887ef"]
+BAR_LIGHT = "#5f9410"
+BAR_DARK = "#a3e635"
 NEUTRAL_COLOR = "#8a8a8a"
 NEUTRAL = ("Other", "No status")  # Shown in gray
 
@@ -38,9 +42,9 @@ class Chart(QWidget):
 
     def paintEvent(self, event):
         """Called by Qt when the chart has to be drawn."""
-        self.dark = self.palette().window().color().lightness() < 128
+        self.dark = theme.is_dark(self.palette())
         self.colors = COLORS_DARK if self.dark else COLORS_LIGHT
-        self.surface = QColor("#191919" if self.dark else "#ffffff")
+        self.surface = QColor("#191d12" if self.dark else "#fbfef4")
         self.ink = QColor("#efefef" if self.dark else "#191919")
         self.muted_ink = QColor("#9c9c9c" if self.dark else "#666666")
         self.shapes = []
@@ -155,7 +159,7 @@ class BarChart(Chart):
             if count:
                 bar = QRectF(left, top + 3, width, 16)
                 painter.setPen(Qt.PenStyle.NoPen)
-                painter.setBrush(QColor(self.colors[0]))
+                painter.setBrush(QColor(BAR_DARK if self.dark else BAR_LIGHT))
                 painter.drawRoundedRect(bar, 4, 4)
                 self.shapes.append((bar, f"{name}: {count}"))
             self.write_text(

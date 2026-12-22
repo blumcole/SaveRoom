@@ -8,6 +8,8 @@ from PySide6.QtWidgets import (
     QScrollArea, QVBoxLayout, QWidget,
 )
 
+import theme
+
 INTRO = (
     "SaveRoom brings the games installed on your computer together in one place. "
     "It finds them, shows what they are about and starts them for you. "
@@ -66,7 +68,7 @@ class WelcomePage(QWidget):
         folder_layout.addWidget(self.umu_message)
 
         start_button = QPushButton("Go to my library  →")
-        start_button.setStyleSheet("font-size: 16px; font-weight: bold; padding: 10px 24px;")
+        start_button.setStyleSheet(theme.BIG_BUTTON)
         start_button.clicked.connect(self.open_library)
 
         startup_checkbox = QCheckBox("Show this page when SaveRoom starts")

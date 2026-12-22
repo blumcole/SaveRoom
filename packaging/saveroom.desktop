@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SaveRoom
+Comment=All your games in one place
+Exec=saveroom
+Icon=saveroom
+Categories=Game;

@@ -112,7 +112,10 @@ class OverviewPage(QWidget):
             button = QPushButton()
             button.setFlat(True)  # No border, only the star
             button.setFixedWidth(28)
-            button.setStyleSheet("font-size: 20px; color: #f2a600; padding: 0;")
+            button.setStyleSheet(
+                "font-size: 20px; color: #f2a600; padding: 0;"
+                "background: transparent; border: none;"
+            )
             button.setToolTip(f"Rate {star} out of 5")
             button.clicked.connect(
                 lambda _, star=star: self.rating_chosen.emit(self.game, star)
@@ -133,6 +136,7 @@ class OverviewPage(QWidget):
         self.text = QLabel()
         self.text.setTextFormat(Qt.TextFormat.RichText)
         self.text.setWordWrap(True)
+        self.text.setStyleSheet("font-size: 16px;")
         self.text.setAlignment(Qt.AlignmentFlag.AlignTop)
         self.text.setOpenExternalLinks(True)
         self.text.setTextInteractionFlags(
@@ -141,6 +145,8 @@ class OverviewPage(QWidget):
 
         # The cover and text share one scroll area, so they scroll together.
         middle = QHBoxLayout()
+        middle.setContentsMargins(20, 20, 20, 20)
+        middle.setSpacing(32)  # Between the cover and the text
         middle.addWidget(self.cover)
         middle.addWidget(self.text, stretch=1)
         content = QWidget()

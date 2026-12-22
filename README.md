@@ -56,6 +56,7 @@ Python with [PySide6](https://doc.qt.io/qtforpython-6/) for the window and SQLit
 | `app.py` | The main window |
 | `welcome.py`, `overview.py`, `beaten.py`, `stats.py` | The pages |
 | `random_game.py`, `screenshots.py`, `stars.py`, `charts.py` | Parts of the window |
+| `theme.py` | The colors |
 | `steam.py`, `heroic.py`, `lutris.py`, `bottles.py`, `folders.py` | Finding games |
 | `importer.py`, `covers.py`, `database.py` | Saving games and covers |
 | `details.py`, `gamedb.py`, `background.py` | Information from the internet |

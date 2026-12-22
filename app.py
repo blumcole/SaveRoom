@@ -2,6 +2,7 @@
 
 import sys
 from datetime import date
+from pathlib import Path
 
 from PySide6.QtCore import QSettings, QSize, QStandardPaths, Qt, QUrl, QUrlQuery
 from PySide6.QtGui import QColor, QDesktopServices, QIcon, QImageReader, QPixmap
@@ -21,6 +22,7 @@ import launch
 import stats
 import stars
 import beaten
+import theme
 import welcome
 import random_game
 
@@ -40,18 +42,6 @@ STORES = {
 
 # The pages in the sidebar, in the order they are shown.
 PAGES = ["Welcome", "Library", "Games beaten", "Statistics"]
-
-# The eye-catching button above the library.
-BUTTON_STYLE = """
-QPushButton {
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #6d28d9, stop:1 #be185d);
-    color: white; font-size: 17px; font-weight: bold;
-    border: none; border-radius: 8px; padding: 12px;
-}
-QPushButton:hover { background: #7c3aed; }
-QPushButton:pressed { background: #5b21b6; }
-QPushButton:disabled { background: #777777; }
-"""
 
 # The columns of the list view. Name in the database: column header.
 COLUMNS = {
@@ -122,7 +112,7 @@ class MainWindow(QMainWindow):
     def create_widgets(self):
         """Create all parts of the window."""
         self.random_button = QPushButton("🎲  Pick a random game for me")
-        self.random_button.setStyleSheet(BUTTON_STYLE)
+        self.random_button.setStyleSheet(theme.BIG_BUTTON)
         self.random_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.random_button.clicked.connect(self.pick_random)
 
@@ -598,6 +588,9 @@ class MainWindow(QMainWindow):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     app.setApplicationName("SaveRoom")
+    theme.apply(app)
+    icon_file = Path(__file__).parent / "packaging/saveroom.svg"
+    app.setWindowIcon(QIcon(str(icon_file)))
     # Link the window to its menu shortcut, which only exists after install.sh.
     if QStandardPaths.locate(
         QStandardPaths.StandardLocation.ApplicationsLocation, "saveroom.desktop"
