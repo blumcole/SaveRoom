@@ -21,6 +21,22 @@ SaveRoom only reads the files of your launchers. It never changes them.
 
 ## Install
 
+### AppImage
+
+The AppImage is one file that already contains Python and all libraries. It is made for 64-bit Linux distributions from 2022 or newer. Make it executable and start it:
+
+```bash
+chmod +x SaveRoom-*-x86_64.AppImage
+```
+
+```bash
+./SaveRoom-*-x86_64.AppImage
+```
+
+If the window does not open on Debian or Ubuntu, install `libxcb-cursor0`.
+
+### From the source code
+
 You need a 64-bit Linux desktop with Python 3.10 or newer. Open a terminal in this folder and run:
 
 ```bash
@@ -64,10 +80,18 @@ Python with [PySide6](https://doc.qt.io/qtforpython-6/) for the window and SQLit
 
 To add a launcher, create a module with `is_available()` and `read_games()`, and add it to `LAUNCHERS` in `importer.py`.
 
+### Build the AppImage
+
+This downloads about 135 MB and places the result in the `dist` folder:
+
+```bash
+packaging/build-appimage.sh 0.1.0
+```
+
 ## Remove
 
-Delete this folder and `~/.local/share/applications/saveroom.desktop`. Delete the folders above too if you no longer need your data.
+Delete the AppImage, or this folder and `~/.local/share/applications/saveroom.desktop`. Delete the folders above too if you no longer need your data.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The AppImage also contains Qt and PySide6, which use the [LGPL-3.0](packaging/licenses/README.txt).

@@ -43,7 +43,7 @@ tar -xzf "$DOWNLOADS/python.tar.gz" -C "$APPDIR"
 "$APPDIR/python/bin/python3" -m pip install --quiet --disable-pip-version-check \
     --no-warn-script-location --only-binary=:all: "${LIBRARIES[@]}"
 
-# Leave out what the app does not use. The licenses of all libraries are kept.
+# Leave out what the app does not use.
 PACKAGES="$(echo "$APPDIR"/python/lib/python3.*/site-packages)"
 rm -rf "$PACKAGES"/PySide6/Qt/{qml,metatypes,translations} \
     "$PACKAGES"/PySide6/{assistant,designer,linguist,qmlls,qmlformat,qmllint} \
@@ -58,6 +58,7 @@ mkdir "$APPDIR/app/packaging"
 cp "$PROJECT/packaging/saveroom.svg" "$APPDIR/app/packaging/"
 cp "$PROJECT/packaging/saveroom.svg" "$PROJECT/packaging/saveroom.desktop" "$APPDIR/"
 ln -s saveroom.svg "$APPDIR/.DirIcon"
+cp -r "$PROJECT/packaging/licenses" "$APPDIR/licenses"
 
 # An AppImage is read-only, so compile everything now to start faster.
 "$APPDIR/python/bin/python3" -m compileall -q "$APPDIR/app" "$PACKAGES" || true
