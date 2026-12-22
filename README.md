@@ -7,6 +7,8 @@ All the games installed on your Linux computer, together in one place. No accoun
 - Statuses, star ratings, games beaten per year and statistics
 - Picks a random game when you can't decide
 
+> **Made with AI:** SaveRoom is vibe coded. The code and documentation were written by AI (Claude), based on the ideas, choices and testing of a human.
+
 ## Supported sources
 
 | Source | What it finds | Also as Flatpak |
