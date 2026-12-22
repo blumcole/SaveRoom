@@ -51,6 +51,9 @@ rm -rf "$PACKAGES"/PySide6/Qt/{qml,metatypes,translations} \
     "$APPDIR"/python/lib/python3.*/{test,idlelib,ensurepip} \
     "$APPDIR"/python/lib/{tcl,tk,itcl,thread}*
 find "$PACKAGES" -name '*.pyi' -delete
+# Only Python itself is needed. The other programs contain paths of the build computer.
+find "$APPDIR/python/bin" -mindepth 1 ! -name 'python3*' -delete
+rm -f "$APPDIR"/python/bin/*-config
 
 echo "Adding SaveRoom..."
 cp "$PROJECT"/*.py "$PROJECT/LICENSE" "$APPDIR/app/"
@@ -61,7 +64,8 @@ ln -s saveroom.svg "$APPDIR/.DirIcon"
 cp -r "$PROJECT/packaging/licenses" "$APPDIR/licenses"
 
 # An AppImage is read-only, so compile everything now to start faster.
-"$APPDIR/python/bin/python3" -m compileall -q "$APPDIR/app" "$PACKAGES" || true
+# -s removes the folder of the build computer from the compiled files.
+"$APPDIR/python/bin/python3" -m compileall -q -f -s "$APPDIR" "$APPDIR/app" "$PACKAGES" || true
 
 # -E and -s: ignore Python settings and libraries of the user's own system.
 cat > "$APPDIR/AppRun" <<'EOF'
